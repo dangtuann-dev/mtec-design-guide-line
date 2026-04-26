@@ -1,0 +1,2552 @@
+﻿<!--
+Narrative Plan: 1. Giới thiệu & Logo -> 2. Triết lý & Màu sắc -> 3. Quy tắc chọn nền (16 Tùy chọn) & Hiệu ứng (16 Tùy chọn) -> 4. Hệ thống Đồ họa (16 Tài nguyên) -> 5. Phân cấp Typography (9 Cấp độ) -> 6. Kích thước Canvas -> 7. Kiến trúc KV & Bố cục (8 Lưới) -> 8. Nhiếp ảnh -> 9. Workflow -> 10. Hệ thống Template (10 Tùy chọn).
+Viz Choices: Philosophy -> Donut Chart (Chart.js); Colors -> Pie Chart (Chart.js); Typography Scale -> Horizontal Bar Chart (Chart.js); Dimensions & Layouts -> Structured HTML/CSS boxes.
+Explicitly confirming that NEITHER Mermaid JS NOR SVG (except the provided logo) were used anywhere in this output.
+-->
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MTEC NTTU | Design Guideline Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f5f7fa;
+        color: #0b1b3d;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Montserrat", sans-serif;
+      }
+      .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 350px;
+        max-height: 400px;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .text-glow {
+        text-shadow: 0 0 10px rgba(58, 90, 154, 0.5);
+      }
+      .scanlines {
+        background: linear-gradient(
+          to bottom,
+          transparent 50%,
+          rgba(0, 0, 0, 0.05) 51%
+        );
+        background-size: 100% 4px;
+      }
+      .matrix-rain {
+        background: linear-gradient(
+          180deg,
+          rgba(58, 90, 154, 0) 0%,
+          rgba(58, 90, 154, 0.2) 50%,
+          rgba(58, 90, 154, 0) 100%
+        );
+        background-size: 10px 200%;
+      }
+      .hexagon-bg {
+        background-image:
+          radial-gradient(rgba(58, 90, 154, 0.2) 1px, transparent 1px),
+          radial-gradient(rgba(58, 90, 154, 0.2) 1px, transparent 1px);
+        background-size: 14px 14px;
+        background-position:
+          0 0,
+          7px 7px;
+      }
+      .kv-layer {
+        transition: transform 0.5s ease;
+      }
+      .kv-container:hover .kv-layer-1 {
+        transform: translateZ(0) scale(1.05);
+      }
+      .kv-container:hover .kv-layer-2 {
+        transform: translateZ(20px) scale(1.02);
+      }
+      .kv-container:hover .kv-layer-3 {
+        transform: translateZ(40px) translateY(-10px);
+      }
+      .layout-grid-bg {
+        background-image:
+          linear-gradient(to right, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+        background-size: 33.33% 33.33%;
+      }
+      .diagonal-stripes {
+        background: repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 10px,
+          rgba(251, 192, 45, 0.2) 10px,
+          rgba(251, 192, 45, 0.2) 20px
+        );
+      }
+    </style>
+  </head>
+  <body class="antialiased pb-20">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 space-y-12 md:space-y-16"
+    >
+      <header
+        class="bg-[#3A5A9A] text-white rounded-3xl p-6 md:p-10 lg:p-16 shadow-2xl relative overflow-hidden"
+      >
+        <div
+          class="absolute top-0 left-0 w-full h-full opacity-20"
+          style="
+            background-image: radial-gradient(
+              circle at 20px 20px,
+              #dedede 2px,
+              transparent 0
+            );
+            background-size: 40px 40px;
+          "
+        ></div>
+        <div
+          class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left"
+        >
+          <div class="flex-1">
+            <div
+              class="inline-block px-4 py-1 bg-[#FBC02D] text-[#3A5A9A] font-bold rounded-full text-xs md:text-sm mb-4 tracking-wider shadow-sm"
+            >
+              MTEC NTTU
+            </div>
+            <h1
+              class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-4 uppercase text-glow leading-tight"
+            >
+              Design Guideline <br class="hidden md:block" /><span
+                class="text-[#FBC02D]"
+                >Toàn Diện</span
+              >
+            </h1>
+            <h2
+              class="text-lg md:text-xl lg:text-2xl font-semibold text-[#DEDEDE]"
+            >
+              CLB Truyền Thông & Công Nghệ MTEC NTTU
+            </h2>
+            <p
+              class="mt-4 md:mt-6 text-sm md:text-base max-w-2xl text-gray-200 leading-relaxed mx-auto md:mx-0"
+            >
+              Hệ thống quy chuẩn được mở rộng tối đa với 16 tùy chọn màu nền, 16
+              tài nguyên đồ họa, 9 cấp độ typography, 8 bố cục thị giác và 10
+              định dạng template.
+            </p>
+          </div>
+          <div
+            class="w-40 h-40 sm:w-48 sm:h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 flex-shrink-0 bg-white rounded-full flex items-center justify-center shadow-lg border-[6px] md:border-[8px] border-[#FBC02D] relative group p-4 md:p-6 transition-transform hover:scale-105"
+          >
+            <div
+              class="absolute w-3/4 h-3/4 bg-white/40 blur-2xl rounded-full pointer-events-none group-hover:bg-white/60 transition-all duration-500"
+            ></div>
+            <div
+              class="absolute w-full h-full bg-[#FBC02D]/20 blur-3xl rounded-full pointer-events-none animate-pulse"
+            ></div>
+            <svg
+              id="Layer_1"
+              data-name="Layer 1"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              viewBox="0 0 2007.94 1745.02"
+              class="w-full h-full relative z-10 drop-shadow-[0_0_15px_rgba(255,255,255,0.7)] group-hover:drop-shadow-[0_0_25px_rgba(255,255,255,1)] transition-all duration-300"
+            >
+              <defs>
+                <style>
+                  .cls-1 {
+                    fill: url(#linear-gradient-2);
+                  }
+                  .cls-2 {
+                    fill: #3f57a7;
+                  }
+                  .cls-3 {
+                    fill: #7d748f;
+                  }
+                  .cls-4 {
+                    fill: #fdf8f2;
+                  }
+                  .cls-5 {
+                    fill: #cfa65b;
+                  }
+                  .cls-6 {
+                    fill: #3e58a7;
+                  }
+                  .cls-7 {
+                    fill: url(#linear-gradient-5);
+                  }
+                  .cls-8 {
+                    fill: #fec810;
+                  }
+                  .cls-9 {
+                    fill: #dfdfde;
+                  }
+                  .cls-10 {
+                    fill: #51b2c4;
+                    isolation: isolate;
+                    opacity: 0.86;
+                  }
+                  .cls-11 {
+                    fill: url(#linear-gradient-3);
+                  }
+                  .cls-12 {
+                    fill: url(#linear-gradient);
+                  }
+                  .cls-13 {
+                    fill: #4274b5;
+                  }
+                  .cls-14 {
+                    fill: url(#linear-gradient-4);
+                  }
+                </style>
+                <linearGradient
+                  id="linear-gradient"
+                  x1="1723.22"
+                  y1="-377.83"
+                  x2="474.69"
+                  y2="1661.6"
+                  gradientTransform="translate(-77.99 1165.7) scale(.83 -.83)"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0" stop-color="#3f57a7" />
+                  <stop offset=".21" stop-color="#3f57a7" />
+                  <stop offset=".29" stop-color="#646d89" />
+                  <stop offset=".46" stop-color="#c4a53d" />
+                  <stop offset=".56" stop-color="#fec810" />
+                  <stop offset=".77" stop-color="#3f57a7" />
+                </linearGradient>
+                <linearGradient
+                  id="linear-gradient-2"
+                  x1="894.55"
+                  y1="636.45"
+                  x2="1129.23"
+                  y2="764.25"
+                  gradientTransform="translate(-77.99 1165.7) scale(.83 -.83)"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0" stop-color="#fff" stop-opacity=".9" />
+                  <stop offset=".1" stop-color="#fefcf2" stop-opacity=".91" />
+                  <stop offset=".28" stop-color="#fef4d0" stop-opacity=".92" />
+                  <stop offset=".51" stop-color="#fee79a" stop-opacity=".94" />
+                  <stop offset=".78" stop-color="#fed64f" stop-opacity=".97" />
+                  <stop offset="1" stop-color="#fec810" />
+                </linearGradient>
+                <linearGradient
+                  id="linear-gradient-3"
+                  x1="1251.44"
+                  y1="798.16"
+                  x2="1694.08"
+                  y2="798.16"
+                  gradientTransform="translate(-77.99 1165.7) scale(.83 -.83)"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0" stop-color="#3f57a7" />
+                  <stop offset="1" stop-color="#5ab7d6" />
+                </linearGradient>
+                <linearGradient
+                  id="linear-gradient-4"
+                  x1="-680.23"
+                  y1="717.54"
+                  x2="188.55"
+                  y2="717.54"
+                  gradientTransform="translate(331.26 750.43) rotate(117.96) scale(.83 -.87)"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0" stop-color="#3f57a7" />
+                  <stop offset="1" stop-color="#5ab7d6" />
+                </linearGradient>
+                <linearGradient
+                  id="linear-gradient-5"
+                  x1="824.88"
+                  y1="373.89"
+                  x2="1687.75"
+                  y2="373.89"
+                  gradientTransform="translate(-77.99 1165.7) scale(.83 -.83)"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0" stop-color="#3f57a7" />
+                  <stop offset="1" stop-color="#5ab7d6" />
+                </linearGradient>
+              </defs>
+              <rect
+                class="cls-8"
+                x="749.54"
+                y="654.23"
+                width="443.5"
+                height="401.7"
+                rx="189.74"
+                ry="189.74"
+              />
+              <polygon
+                class="cls-4"
+                points="1102.33 855.09 894.8 974.9 894.8 735.26 1102.33 855.09"
+              />
+              <path
+                class="cls-8"
+                d="m1335.3,916.35c0,37.45-2.15,74.36-6.41,110.31-13.89,6.46-28.01,12.85-42.36,19.12,6.01-41.91,9.07-85.25,9.07-129.43,0-29.95-.12-40.49-2.13-58.27-1.4-12.39,11.2-21.61,22.56-16.49,2.58,1.15,5.13,2.32,7.69,3.47,5.16,2.34,8.67,7.28,9.29,12.91,2.77,25.22,2.27,25.98,2.27,58.38h0Z"
+              />
+              <path
+                class="cls-12"
+                d="m1762.09,435.19c-47.24-88.91-175.22-126.22-360.4-105.07-42.98,4.88-87.95,12.81-134.39,23.54,3.85,12.48,7.54,25.17,11.06,38.11,44.17-10.09,86.92-17.58,127.81-22.23,165.46-18.83,282.39,11.85,320.88,84.26,38.45,72.41-1.64,186.5-109.94,313-17.98,20.98-37.48,41.96-58.4,62.88-9.25,9.25-18.77,18.43-28.52,27.56,9.87,9.13,19.45,18.26,28.74,27.44,9.75-9.13,19.22-18.37,28.46-27.56,21.43-21.43,41.45-42.98,59.88-64.53,121.23-141.59,162-268.49,114.82-357.41h0Zm-1059.28,873.8c-12.98,3.41-25.85,6.52-38.56,9.35-44.17,10.15-86.98,17.64-127.86,22.28-165.46,18.88-282.39-11.85-320.83-84.26-38.5-72.41,1.59-186.5,109.89-313,16.67-19.45,34.58-38.9,53.81-58.24,9.19-9.3,18.6-18.54,28.35-27.84-9.64-9.25-19.05-18.6-28.12-27.96-9.7,9.25-19.17,18.48-28.35,27.78-19.91,20.07-38.56,40.26-55.85,60.45-121.23,141.59-162,268.49-114.82,357.41,38.61,72.63,131.15,110.86,264.81,110.86,29.82,0,61.75-1.87,95.6-5.78,42.98-4.88,87.95-12.82,134.39-23.54,12.76-2.89,25.57-6.01,38.56-9.41-3.85-12.48-7.54-25.17-11-38.11h-.02Zm-41.22-695.13c-14.63,9.13-29.04,18.37-43.15,27.73-1.81,16.84-3.41,33.85-4.76,50.98,13.89-9.53,28.01-18.94,42.36-28.24,1.64-17.01,3.51-33.8,5.56-50.47h0Z"
+              />
+              <path
+                class="cls-10"
+                d="m618.45,641.59c-1.81,16.84-3.41,33.85-4.76,50.98-76.95,52.62-146.52,108.19-206.06,164.72-9.64-9.25-19.05-18.6-28.12-27.96,68.21-64.87,149.07-128.38,238.95-187.75h0Z"
+              />
+              <path
+                class="cls-1"
+                d="m1012.08,477.83c-16.67,6.86-33.4,14.01-50.19,21.43-47.46,20.93-95.21,44.11-142.73,69.34-56.87,30.17-111.48,62.26-163.14,95.71,1.64-17.01,3.51-33.8,5.56-50.47,44.51-27.96,90.95-54.77,138.98-80.29,36.86-19.56,73.89-37.93,110.86-55.06,16.78-7.77,33.51-15.25,50.24-22.4,16.78,6.92,33.57,14.17,50.41,21.72h0Z"
+              />
+              <path
+                class="cls-2"
+                d="m1558.93,884.69c-67.31,63.56-146.75,125.71-234.81,183.89-14.12,9.35-28.52,18.6-43.15,27.73-44.51,27.96-90.95,54.77-138.98,80.29-43.27,22.96-86.82,44.29-130.13,63.79-16.67,7.6-33.34,14.85-50.01,21.83-84.61,35.61-168.18,64.24-248.02,84.89-3.85-12.48-7.54-25.17-11-38.11,67.48-17.4,137.85-40.72,209.35-69.24,16.56-6.64,33.23-13.55,49.95-20.75,53.58-23.02,107.57-48.93,161.26-77.45,56.87-30.17,111.48-62.26,163.14-95.77,14.35-9.25,28.46-18.66,42.36-28.18,74.9-51.26,142.83-105.3,201.3-160.36,9.87,9.13,19.45,18.26,28.74,27.44v-.02Z"
+              />
+              <path
+                class="cls-11"
+                d="m1329.4,651.57c-1.87-1.25-3.8-2.55-5.67-3.75-5.1-3.4-10.21-6.69-15.37-9.98-7.14-4.54-14.29-9.01-21.43-13.61-1.53-16.96-28.64-155.14-47.18-223.07-73.26,18.94-149.87,44.74-227.66,76.66-16.84-7.54-33.63-14.8-50.41-21.72,91.12-39.47,181.28-70.82,267.08-93.05,12.98-3.41,25.8-6.52,38.56-9.41,3.85,12.48,7.54,25.17,11.06,38.11,21.38,78.93,49.73,242.8,51.03,259.81h0Z"
+              />
+              <path
+                class="cls-14"
+                d="m1654.42,928.63c-20.47-23.93-42.87-47.86-67.03-71.5-9.3-9.25-18.88-18.43-28.69-27.44-66.23-61.58-143.69-121.68-229.31-178.11-1.87-1.25-3.8-2.55-5.67-3.75-5.1-3.35-10.21-6.69-15.37-9.98-7.14-4.54-14.29-9.01-21.43-13.61-1.7-1.08-3.41-2.1-5.1-3.17-42.59-26.48-86.98-52-132.74-76.32-45.59-24.21-91.35-46.56-136.99-66.91-16.84-7.54-33.63-14.8-50.41-21.72-85.57-35.66-170-64.08-250.52-84.31-12.98-3.29-25.85-6.35-38.61-9.13-42.98-9.64-84.66-16.78-124.63-21.32-185.2-21.09-313.18,16.27-360.35,105.13-47.24,88.91-6.41,215.87,114.82,357.41,15.19,17.75,31.47,35.56,48.77,53.24,9.07,9.35,18.48,18.71,28.12,28.01,68.16,65.72,149.41,130.13,239.97,190.41,14.17,9.47,28.64,18.83,43.32,28.07-2.21-16.78-4.14-33.74-5.84-50.86-14.41-9.35-28.58-18.88-42.47-28.52-77.45-53.36-147.2-109.66-206.63-166.93-9.64-9.25-19.05-18.6-28.12-27.96-16.62-17.01-32.32-34.14-46.95-51.26-108.31-126.45-148.39-240.53-109.94-312.95,31.02-58.46,113.13-89.76,230.67-89.76,28.07,0,58.24,1.76,90.16,5.38,37.99,4.31,77.57,11.06,118.39,20.07,12.76,2.83,25.63,5.9,38.61,9.13,67.93,17.06,138.81,40.14,210.99,68.56,16.78,6.58,33.57,13.49,50.47,20.75,55.97,23.76,112.44,50.69,168.58,80.52,54.55,28.92,107,59.6,156.72,91.58,14.29,9.19,28.35,18.43,42.19,27.78,74.51,50.52,142.15,103.82,200.79,158.09,9.87,9.13,19.45,18.26,28.74,27.44,23.54,23.14,45.36,46.44,65.32,69.74,108.36,126.45,148.39,240.53,109.94,313-38.45,72.41-155.37,103.14-320.83,84.31-43.83-4.99-89.87-13.21-137.45-24.44-12.76-3.01-25.57-6.24-38.56-9.7-72.69-19.28-148.57-45.25-225.51-77.23-16.67,7.6-33.34,14.85-50.01,21.83,90.05,39.3,179.18,70.82,264.23,93.39,12.93,3.51,25.8,6.75,38.5,9.75,49.95,11.86,98.26,20.53,144.31,25.8,33.8,3.85,65.66,5.78,95.55,5.78,133.7,0,226.24-38.22,264.87-110.92,47.18-88.91,6.35-215.87-114.88-357.41l.02.02Z"
+              />
+              <path
+                class="cls-7"
+                d="m1280.97,1096.3c-9.81,78.59-24.44,153.1-43.61,221.32-3.57,12.87-7.37,25.57-11.28,37.99-9.07,28.86-19,56.42-29.77,82.5-60.85,147.71-142.89,232.37-225,232.37s-164.21-84.66-225.06-232.37c-11.8-28.64-22.62-59.08-32.43-91.01-3.85-12.48-7.54-25.17-11-38.11-17.4-63.74-30.9-132.74-40.26-205.38-2.21-16.78-4.14-33.74-5.84-50.86-6.46-63.9-9.75-130.13-9.75-197.66s3.07-129,9.07-190.75c1.64-17.01,3.51-33.8,5.56-50.47,9.01-71.95,22.06-140.51,38.84-203.9,3.41-12.93,6.98-25.69,10.72-38.16,10.49-35.16,22.23-68.5,35.1-99.8,60.85-147.65,142.89-232.32,225.06-232.32s164.16,84.66,225,232.32c11.8,28.69,22.62,59.08,32.43,91.07,12.98-3.41,25.8-6.52,38.56-9.41-10.32-33.96-21.77-66.29-34.3-96.73C1164.73,91.24,1071.79,0,971.32,0s-193.47,91.24-261.74,256.92c-13.67,33.11-26.03,68.5-37.03,105.75-3.75,12.53-7.32,25.23-10.72,38.16-19.62,74.45-34.25,155.54-43.37,240.77-1.81,16.84-3.41,33.85-4.76,50.98-4.25,52.96-6.41,107.34-6.41,162.52s2.33,114.09,6.98,169.14c1.42,17.3,3.07,34.42,4.99,51.32,9.53,86.13,24.67,167.96,45.02,242.8,3.46,12.93,7.14,25.69,11,38.16,10.26,33.97,21.77,66.29,34.3,96.73,68.27,165.69,161.21,256.92,261.74,256.92s193.41-91.24,261.68-256.92c11.46-27.78,22-57.16,31.59-87.89,3.97-12.48,7.71-25.17,11.34-38.05,22.06-79.33,38.33-166.59,48.2-258.73-14.12,9.35-28.52,18.6-43.15,27.73h-.02Z"
+              />
+              <path
+                class="cls-9"
+                d="m962.13,1219c-16.73,7.2-33.4,14.12-49.95,20.75-34.82-16.22-69.68-33.57-104.39-52-50.24-26.71-98.84-54.83-145.22-84.15-2.21-16.78-4.14-33.74-5.84-50.86,53.58,34.98,110.4,68.5,169.66,99.97,45.19,23.98,90.55,46.16,135.75,66.29h0Z"
+              />
+              <circle class="cls-2" cx="187.75" cy="461.04" r="80.97" />
+              <circle class="cls-2" cx="468.79" cy="236.3" r="31.2" />
+              <circle class="cls-2" cx="548.15" cy="1665.66" r="79.36" />
+              <circle class="cls-2" cx="1405.22" cy="109.18" r="39.69" />
+              <circle class="cls-5" cx="1954.54" cy="1054.8" r="53.39" />
+              <circle class="cls-5" cx="26.69" cy="946.36" r="26.69" />
+              <circle class="cls-6" cx="1193.03" cy="1492.6" r="80.97" />
+              <circle class="cls-13" cx="1700.26" cy="1330.67" r="80.97" />
+              <circle class="cls-5" cx="1605.23" cy="353.66" r="80.97" />
+              <circle class="cls-3" cx="211.02" cy="1272.42" r="80.97" />
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+        <section class="glass-panel p-6 md:p-8 rounded-3xl shadow-lg">
+          <h3
+            class="text-xl md:text-2xl font-bold text-[#3A5A9A] mb-3 md:mb-4 flex items-center gap-3"
+          >
+            <span class="text-[#FBC02D] text-2xl md:text-3xl">⚙</span> Triết Lý
+            50/50
+          </h3>
+          <p class="mb-4 text-xs md:text-sm text-gray-700">
+            Mọi ấn phẩm phải cân bằng giữa yếu tố máy móc (Logic/Code) và con
+            người (Sáng tạo/Media).
+          </p>
+          <div class="chart-container !h-48 md:!h-64">
+            <canvas id="philosophyChart"></canvas>
+          </div>
+        </section>
+
+        <section class="glass-panel p-6 md:p-8 rounded-3xl shadow-lg">
+          <h3
+            class="text-xl md:text-2xl font-bold text-[#3A5A9A] mb-3 md:mb-4 flex items-center gap-3"
+          >
+            <span class="text-[#FBC02D] text-2xl md:text-3xl">🎨</span> Bảng Màu
+            Tiêu Chuẩn
+          </h3>
+          <p class="mb-4 text-xs md:text-sm text-gray-700">
+            #3A5A9A (Nền tảng), #FBC02D (Điểm nhấn), #808080 (Chiều sâu),
+            #DEDEDE (Không gian).
+          </p>
+          <div class="chart-container !h-48 md:!h-64">
+            <canvas id="colorRuleChart"></canvas>
+          </div>
+        </section>
+      </div>
+
+      <section
+        class="glass-panel p-6 md:p-8 rounded-3xl shadow-lg border-t-8 border-[#3A5A9A]"
+      >
+        <h3
+          class="text-2xl md:text-3xl font-black text-[#3A5A9A] mb-6 md:mb-8 flex items-center gap-2 md:gap-3 uppercase leading-tight"
+        >
+          1. Quy Tắc Chọn Nền Chuyên Sâu (16 Tùy chọn)
+        </h3>
+
+        <div class="mb-10 md:mb-12">
+          <h4
+            class="font-bold text-lg md:text-xl text-[#0B1B3D] border-l-4 border-[#FBC02D] pl-3 mb-4 md:mb-6"
+          >
+            A. 16 Màu Nền Chủ Đạo (Base Backgrounds)
+          </h4>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-[#0B1B3D] mb-2 md:mb-3"
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                1. Dark Navy
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">Sự kiện, Countdown.</p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-[#F5F7FA] border border-gray-300 mb-2 md:mb-3"
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                2. Pure White
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">
+                Bài học thuật. Dễ đọc.
+              </p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-[#3A5A9A] mb-2 md:mb-3"
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                3. MTEC Blue
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">Branding, thông báo.</p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-[#DEDEDE] relative mb-2 md:mb-3"
+                style="
+                  background-image: radial-gradient(#808080 1px, transparent 0);
+                  background-size: 8px 8px;
+                "
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                4. Dot Grid
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">Minigame, Hỏi đáp.</p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-[#FBC02D] mb-2 md:mb-3"
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                5. Warning Yellow
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">Thông báo khẩn cấp.</p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-[#808080] mb-2 md:mb-3"
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                6. Neutral Gray
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">Nền tĩnh cho Mockup.</p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-gradient-to-br from-[#3A5A9A] to-[#808080] mb-2 md:mb-3"
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                7. Blue-Gray Grad
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">
+                Sang trọng, vinh danh.
+              </p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div class="w-full h-10 md:h-12 rounded mb-2 md:mb-3 flex">
+                <div class="w-1/2 h-full bg-[#3A5A9A]"></div>
+                <div class="w-1/2 h-full bg-[#DEDEDE]"></div>
+              </div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                8. Split 50/50
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">Layout so sánh.</p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-[#54A6CC]/20 border border-[#54A6CC]/50 mb-2 md:mb-3"
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                9. Soft Cyan
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">
+                Mềm mại, công nghệ nhẹ.
+              </p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-[#111111] mb-2 md:mb-3"
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                10. Pitch Black
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">Tương phản siêu cao.</p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-white/50 backdrop-blur-md border border-gray-200 shadow-inner mb-2 md:mb-3"
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                11. Glassy Space
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">Lớp kính trong suốt.</p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded mb-2 md:mb-3"
+                style="
+                  background: linear-gradient(135deg, #3a5a9a 50%, #dedede 50%);
+                "
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                12. Diagonal Split
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">Cắt chéo năng động.</p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-[#3A5A9A] mb-2 md:mb-3"
+                style="
+                  background-image:
+                    linear-gradient(
+                      rgba(255, 255, 255, 0.1) 1px,
+                      transparent 1px
+                    ),
+                    linear-gradient(
+                      90deg,
+                      rgba(255, 255, 255, 0.1) 1px,
+                      transparent 1px
+                    );
+                  background-size: 10px 10px;
+                "
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                13. Blueprint Grid
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">Bản vẽ kỹ thuật.</p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-gradient-to-r from-[#FBC02D] to-[#3A5A9A] mb-2 md:mb-3"
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                14. Duotone Grad
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">Chuyển màu phá cách.</p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-gradient-to-b from-[#E0E0E0] via-[#F5F5F5] to-[#BDBDBD] mb-2 md:mb-3"
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                15. Metallic Silver
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">
+                Chất liệu xám kim loại.
+              </p>
+            </div>
+            <div
+              class="p-3 md:p-4 bg-white rounded-xl shadow-sm border border-gray-200"
+            >
+              <div
+                class="w-full h-10 md:h-12 rounded bg-[#0B1B3D] mb-2 md:mb-3"
+                style="
+                  background: radial-gradient(circle, #3a5a9a 0%, #0b1b3d 100%);
+                "
+              ></div>
+              <p class="font-bold text-[#3A5A9A] text-xs md:text-sm">
+                16. Radial Dark
+              </p>
+              <p class="text-[10px] text-gray-600 mt-1">
+                Tối dần từ tâm ra viền.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4
+            class="font-bold text-lg md:text-xl text-[#0B1B3D] border-l-4 border-[#FBC02D] pl-3 mb-4 md:mb-6"
+          >
+            B. 16 Hiệu Ứng Phong Cách "Tech"
+          </h4>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-gradient-to-r from-[#3A5A9A] to-[#DEDEDE] mb-2"
+              ></div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                1. Smooth Gradient
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-[#0B1B3D] flex justify-center items-center mb-2 relative"
+              >
+                <div class="w-6 h-6 bg-[#FBC02D] blur-md absolute"></div>
+                <div class="w-2 h-2 bg-white rounded-full z-10 relative"></div>
+              </div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                2. Center Glow
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-[#0B1B3D] flex justify-center items-center mb-2 overflow-hidden relative"
+              >
+                <div
+                  class="w-10 h-10 bg-[#3A5A9A] rounded-full blur-xl absolute -left-2"
+                ></div>
+                <div
+                  class="w-full h-6 md:h-8 bg-white/10 backdrop-blur-sm z-10"
+                ></div>
+              </div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                3. Dark Glass
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-[#0B1B3D] mb-2"
+                style="
+                  background-image:
+                    linear-gradient(#3a5a9a 1px, transparent 1px),
+                    linear-gradient(90deg, #3a5a9a 1px, transparent 1px);
+                  background-size: 8px 8px;
+                  opacity: 0.5;
+                "
+              ></div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                4. Cyberspace Grid
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-[#808080] mb-2 scanlines relative"
+              >
+                <div
+                  class="absolute inset-0 bg-[#3A5A9A]/30 mix-blend-multiply"
+                ></div>
+              </div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                5. CRT Scanlines
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded mb-2"
+                style="
+                  background: linear-gradient(45deg, #3a5a9a, #fbc02d);
+                  opacity: 0.8;
+                "
+              ></div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                6. Holographic Mix
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-[#0B1B3D] mb-2 relative flex items-center justify-center"
+              >
+                <div
+                  class="w-full border-t border-dashed border-[#FBC02D] opacity-50"
+                ></div>
+                <div
+                  class="w-3 h-3 border-2 border-[#FBC02D] bg-[#0B1B3D] absolute"
+                ></div>
+              </div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                7. Circuit Flow
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-gray-300 mb-2 relative overflow-hidden flex items-center justify-center"
+              >
+                <div
+                  class="absolute inset-0 bg-[#3A5A9A] mix-blend-multiply"
+                ></div>
+                <span class="text-[8px] text-white z-10 font-black">IMG</span>
+              </div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                8. Duotone Photo
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-[#0B1B3D] mb-2 matrix-rain"
+              ></div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                9. Matrix Rain
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-[#3A5A9A] mb-2 relative overflow-hidden"
+              >
+                <div
+                  class="absolute w-full h-2 bg-red-500/50 top-2 transform -translate-x-1"
+                ></div>
+                <div
+                  class="absolute w-full h-2 bg-cyan-500/50 top-4 transform translate-x-1"
+                ></div>
+              </div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                10. Glitch Effect
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-[#0B1B3D] mb-2 relative overflow-hidden"
+              >
+                <div
+                  class="absolute w-8 h-8 rounded-full bg-white/20 blur-md left-2 top-1"
+                ></div>
+                <div
+                  class="absolute w-12 h-12 rounded-full bg-white/10 blur-lg right-1 bottom-1"
+                ></div>
+              </div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                11. Bokeh Orbs
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-[#0B1B3D] mb-2 hexagon-bg"
+              ></div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                12. Hexagon Pattern
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-[#0B1B3D] mb-2 relative overflow-hidden flex items-center justify-center"
+              >
+                <div
+                  class="w-full h-1 bg-green-500/50 shadow-[0_0_10px_green] absolute top-1/2"
+                ></div>
+              </div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                13. Radar Sweep
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-gray-200 mb-2 relative flex items-center justify-center"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=50&quot;);
+                  background-size: cover;
+                "
+              >
+                <div
+                  class="absolute inset-2 bg-white/30 backdrop-blur-lg rounded"
+                ></div>
+              </div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                14. Frosted Glass
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-[#0B1B3D] mb-2 border border-[#54A6CC] shadow-[0_0_10px_#54A6CC] box-border"
+              ></div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                15. Neon Borders
+              </p>
+            </div>
+            <div
+              class="bg-gray-50 p-3 md:p-4 rounded-xl border border-gray-200 text-center"
+            >
+              <div
+                class="h-12 md:h-16 rounded bg-[#3A5A9A] mb-2 flex"
+                style="
+                  mask-image: linear-gradient(
+                    to right,
+                    black 50%,
+                    transparent 100%
+                  );
+                  -webkit-mask-image: linear-gradient(
+                    to right,
+                    black 50%,
+                    transparent 100%
+                  );
+                "
+              >
+                <div
+                  class="w-full h-full bg-white/20"
+                  style="
+                    background-image: radial-gradient(black 1px, transparent 0);
+                    background-size: 4px 4px;
+                  "
+                ></div>
+              </div>
+              <p class="text-[10px] md:text-xs font-bold text-[#3A5A9A]">
+                16. Pixel Fade
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. HỆ THỐNG ĐỒ HỌA & TRANG TRÍ (16 ASSETS) -->
+      <section
+        class="glass-panel p-6 md:p-8 rounded-3xl shadow-lg border-t-8 border-[#FBC02D]"
+      >
+        <h3
+          class="text-2xl md:text-3xl font-black text-[#3A5A9A] mb-4 md:mb-6 flex items-center gap-2 md:gap-3 uppercase leading-tight"
+        >
+          2. Hệ Thống Đồ Họa & Trang Trí (16 Assets)
+        </h3>
+        <p
+          class="mb-6 md:mb-8 text-sm md:text-base text-gray-700 leading-relaxed"
+        >
+          Bộ kit tài nguyên đồ họa toàn diện. Phối hợp linh hoạt để tạo ra không
+          gian Tech đa dạng.
+        </p>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+          <!-- 1-8 Original -->
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              1. Logo Orbits
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-[#3A5A9A] rounded-lg relative flex items-center justify-center overflow-hidden mb-2"
+            >
+              <div
+                class="w-16 md:w-24 h-6 md:h-8 border border-white/30 rounded-full transform rotate-12"
+              ></div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Tách quỹ đạo elip từ logo.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              2. Glowing Nodes
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-[#0B1B3D] rounded-lg relative flex items-center justify-center mb-2"
+            >
+              <div
+                class="w-3 h-3 md:w-4 md:h-4 bg-[#FBC02D] rounded-full shadow-[0_0_15px_#FBC02D]"
+              ></div>
+              <div
+                class="w-2 h-2 bg-[#DEDEDE] rounded-full absolute top-2 right-4"
+              ></div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Hạt phát sáng tại điểm giao cắt.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              3. Glass Panels
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-[#808080] rounded-lg relative flex items-center justify-center overflow-hidden mb-2"
+              style="
+                background-image: radial-gradient(#fff 1px, transparent 0);
+                background-size: 8px 8px;
+              "
+            >
+              <div
+                class="w-3/4 h-1/2 bg-white/40 backdrop-blur-sm border border-white/50 rounded flex items-center justify-center text-[8px] md:text-[10px] font-bold"
+              >
+                Text Box
+              </div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Kính mờ giúp text luôn dễ đọc.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              4. Line Icons
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-[#F5F7FA] rounded-lg flex items-center justify-center gap-2 md:gap-3 mb-2"
+            >
+              <div
+                class="w-6 h-6 md:w-8 md:h-8 border-2 border-[#3A5A9A] rounded-lg"
+              ></div>
+              <div
+                class="w-6 h-6 md:w-8 md:h-8 border-2 border-[#3A5A9A] rounded-full"
+              ></div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Icon nét thanh, đầu bo tròn.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              5. UI Elements
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-gray-100 rounded-lg flex items-center justify-center p-2 mb-2"
+            >
+              <div
+                class="w-full h-8 md:h-10 bg-white rounded shadow-sm border border-gray-200 flex items-center px-2"
+              >
+                <div
+                  class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-red-400 mr-1"
+                ></div>
+                <div
+                  class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-yellow-400"
+                ></div>
+              </div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Giả lập thanh search, pop-up.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              6. Color Orbs
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-white border border-gray-200 rounded-lg relative flex items-center justify-center overflow-hidden mb-2"
+            >
+              <div
+                class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#3A5A9A] blur-xl opacity-30 absolute -left-2 md:-left-4"
+              ></div>
+              <div
+                class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#FBC02D] blur-xl opacity-30 absolute -right-2 md:-right-4"
+              ></div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Khối màu gradient blur lớn.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              7. Data Callouts
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-[#F5F7FA] rounded-lg relative flex items-center p-2 mb-2"
+            >
+              <div
+                class="w-8 md:w-12 h-px bg-[#3A5A9A] absolute left-2 top-8 md:top-10"
+              ></div>
+              <div
+                class="ml-8 md:ml-12 bg-white border border-gray-300 p-1 rounded text-[7px] md:text-[8px] font-bold shadow-sm"
+              >
+                Info Box
+              </div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Line chỉ thị vào một chi tiết.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              8. Mini Data Viz
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-[#F5F7FA] rounded-lg flex items-end justify-center gap-1 p-2 md:p-3 mb-2"
+            >
+              <div class="w-1.5 md:w-2 bg-[#DEDEDE] h-1/3"></div>
+              <div class="w-1.5 md:w-2 bg-[#808080] h-2/3"></div>
+              <div class="w-1.5 md:w-2 bg-[#3A5A9A] h-full"></div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Chart vector mờ trang trí.
+            </p>
+          </div>
+
+          <!-- 9-16 New Assets -->
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              9. Abstract 3D
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-[#F5F7FA] rounded-lg flex items-center justify-center mb-2 perspective-[500px]"
+            >
+              <div
+                class="w-10 h-10 bg-[#54A6CC]/50 border border-[#54A6CC] transform rotate-x-45 rotate-y-45 rounded"
+              ></div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Khối hình học lơ lửng.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              10. Tech Brackets
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-white border border-gray-200 rounded-lg flex items-center justify-center gap-4 mb-2"
+            >
+              <div class="text-2xl font-bold text-[#3A5A9A]">[</div>
+              <div class="text-2xl font-bold text-[#3A5A9A]">]</div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Ngoặc vuông ôm trọn Text.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              11. Progress Bars
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-[#F5F7FA] rounded-lg flex items-center justify-center px-4 mb-2"
+            >
+              <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                <div class="w-2/3 h-full bg-[#FBC02D]"></div>
+              </div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Thanh tiến trình Load/Data.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              12. Code Snippet
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-[#0B1B3D] rounded-lg p-2 flex flex-col justify-center gap-1 mb-2"
+            >
+              <div class="h-1 w-1/2 bg-gray-500 rounded"></div>
+              <div class="h-1 w-3/4 bg-gray-400 rounded"></div>
+              <div class="h-1 w-1/3 bg-gray-500 rounded"></div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Khối mô phỏng dòng code mờ.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              13. Mouse Cursor
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-[#F5F7FA] rounded-lg flex items-center justify-center mb-2"
+            >
+              <div
+                class="w-0 h-0 border-l-[10px] border-l-transparent border-t-[15px] border-t-[#0B1B3D] border-r-[10px] border-r-transparent transform -rotate-12"
+              ></div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Mũi tên trỏ/click kêu gọi.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              14. Wavy Lines
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-white border border-gray-200 rounded-lg flex flex-col items-center justify-center gap-1 mb-2 overflow-hidden"
+            >
+              <div
+                class="w-full h-1 bg-[#54A6CC]/50 rounded-[50%] transform -translate-y-2"
+              ></div>
+              <div
+                class="w-full h-1 bg-[#54A6CC]/50 rounded-[50%] transform translate-y-2"
+              ></div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Sóng âm thanh/truyền thông.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              15. Plus/Cross Marks
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-[#0B1B3D] rounded-lg flex items-center justify-center mb-2"
+              style="
+                background-image:
+                  radial-gradient(circle, transparent 4px, #0b1b3d 4px),
+                  linear-gradient(
+                    0deg,
+                    transparent 49%,
+                    rgba(255, 255, 255, 0.2) 49%,
+                    rgba(255, 255, 255, 0.2) 51%,
+                    transparent 51%
+                  ),
+                  linear-gradient(
+                    90deg,
+                    transparent 49%,
+                    rgba(255, 255, 255, 0.2) 49%,
+                    rgba(255, 255, 255, 0.2) 51%,
+                    transparent 51%
+                  );
+                background-size: 20px 20px;
+              "
+            ></div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Dấu cộng (+) nối grid góc.
+            </p>
+          </div>
+          <div
+            class="bg-white p-4 md:p-5 rounded-2xl border border-gray-200 shadow-sm"
+          >
+            <h4 class="font-bold text-[#3A5A9A] text-xs md:text-sm mb-1">
+              16. Tags & Badges
+            </h4>
+            <div
+              class="h-16 md:h-20 bg-white border border-gray-200 rounded-lg flex items-center justify-center mb-2"
+            >
+              <div
+                class="px-3 py-1 bg-[#FBC02D] text-[#0B1B3D] font-bold text-[8px] rounded-full uppercase tracking-wider"
+              >
+                NEW
+              </div>
+            </div>
+            <p class="text-[9px] md:text-[10px] text-gray-500">
+              Nhãn nổi bật trạng thái.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PHÂN CẤP TYPOGRAPHY (DEEP DIVE 9 LEVELS) -->
+      <section
+        class="glass-panel p-6 md:p-8 rounded-3xl shadow-lg border-t-8 border-[#808080]"
+      >
+        <h3
+          class="text-2xl md:text-3xl font-black text-[#3A5A9A] mb-6 md:mb-8 flex items-center gap-2 md:gap-3 uppercase leading-tight"
+        >
+          3. Phân Cấp Typography (9 Cấp Độ)
+        </h3>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start mb-8 md:mb-10"
+        >
+          <div class="chart-container !max-w-full !h-64 md:!h-80 lg:!h-[450px]">
+            <canvas id="typographyChart"></canvas>
+          </div>
+
+          <div class="space-y-2 md:space-y-3">
+            <div
+              class="bg-white p-3 md:p-4 rounded-xl border-l-4 border-gray-300 shadow-sm flex flex-col justify-center"
+            >
+              <span
+                class="text-[9px] md:text-[10px] font-bold text-gray-500 font-['Montserrat'] uppercase mb-1"
+                >1. Overline (Tiêu đề dẫn) • Montserrat SemiBold</span
+              >
+              <p
+                class="text-xs md:text-sm font-semibold uppercase tracking-widest text-[#808080] font-['Montserrat']"
+              >
+                Sự Kiện Sắp Tới
+              </p>
+            </div>
+
+            <div
+              class="bg-white p-3 md:p-4 rounded-xl border-l-4 border-[#0B1B3D] shadow-sm"
+            >
+              <span
+                class="text-[9px] md:text-[10px] font-bold text-[#0B1B3D] font-['Montserrat'] uppercase mb-1 block"
+                >2. H1 - Title (Chính) • Montserrat Black (900)</span
+              >
+              <p
+                class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-tight text-[#0B1B3D] font-['Montserrat'] leading-none"
+              >
+                RECRUITMENT
+              </p>
+            </div>
+
+            <div
+              class="bg-white p-3 md:p-4 rounded-xl border-l-4 border-[#3A5A9A] shadow-sm"
+            >
+              <span
+                class="text-[9px] md:text-[10px] font-bold text-[#3A5A9A] font-['Montserrat'] uppercase mb-1 block"
+                >3. H2 - Subtitle (Phụ) • Montserrat Bold (700)</span
+              >
+              <p
+                class="text-base md:text-lg font-bold text-[#3A5A9A] font-['Montserrat'] leading-tight"
+              >
+                Mở Rộng Giới Hạn Sáng Tạo
+              </p>
+            </div>
+
+            <div
+              class="bg-white p-3 md:p-4 rounded-xl border-l-4 border-[#54A6CC] shadow-sm"
+            >
+              <span
+                class="text-[9px] md:text-[10px] font-bold text-[#54A6CC] font-['Inter'] uppercase mb-1 block"
+                >4. Lead Paragraph (Đoạn Mở) • Inter Medium (500)</span
+              >
+              <p
+                class="text-sm md:text-base font-medium text-gray-700 font-['Inter'] leading-snug"
+              >
+                Khởi động hành trình của bạn tại MTEC với những dự án thực tế.
+              </p>
+            </div>
+
+            <div
+              class="bg-white p-3 md:p-4 rounded-xl border-l-4 border-[#FBC02D] shadow-sm"
+            >
+              <span
+                class="text-[9px] md:text-[10px] font-bold text-[#808080] font-['Inter'] uppercase mb-1 block"
+                >5. H3 - Section Header • Inter SemiBold (600)</span
+              >
+              <p
+                class="text-sm md:text-base font-semibold text-gray-800 font-['Inter']"
+              >
+                1. Vòng Đơn & Phỏng Vấn
+              </p>
+            </div>
+
+            <div
+              class="bg-white p-3 md:p-4 rounded-xl border-l-4 border-[#DEDEDE] shadow-sm"
+            >
+              <span
+                class="text-[9px] md:text-[10px] font-bold text-gray-500 font-['Inter'] uppercase mb-1 block"
+                >6. Body Text (Nội Dung) • Inter Regular (400)</span
+              >
+              <p
+                class="text-xs md:text-sm text-gray-600 font-['Inter'] leading-[1.6]"
+              >
+                Tại MTEC, chúng tôi đề cao sự đa dạng. Không phân biệt bạn đến
+                từ khối ngành nào.
+              </p>
+            </div>
+
+            <div
+              class="bg-white p-3 md:p-4 rounded-xl border-l-4 border-[#0B1B3D] shadow-sm bg-gray-50"
+            >
+              <span
+                class="text-[9px] md:text-[10px] font-bold text-gray-500 font-['Inter'] uppercase mb-1 block"
+                >7. Blockquote (Trích Dẫn) • Inter Italic</span
+              >
+              <p class="text-xs md:text-sm text-gray-700 font-['Inter'] italic">
+                "Thiết kế không chỉ là diện mạo, thiết kế là cách nó hoạt động."
+              </p>
+            </div>
+
+            <div class="flex gap-4">
+              <div
+                class="bg-white p-3 md:p-4 rounded-xl border border-gray-200 shadow-sm flex-1 flex flex-col justify-center items-center text-center"
+              >
+                <span
+                  class="text-[8px] md:text-[9px] font-bold text-gray-500 font-['Montserrat'] uppercase mb-2 block"
+                  >8. Button (Nút)</span
+                >
+                <div
+                  class="bg-[#FBC02D] text-[#0B1B3D] px-4 py-1.5 rounded-lg font-bold text-xs md:text-sm uppercase tracking-wide"
+                >
+                  Đăng Ký
+                </div>
+              </div>
+              <div
+                class="bg-white p-3 md:p-4 rounded-xl border border-gray-200 shadow-sm flex-1 flex flex-col justify-center"
+              >
+                <span
+                  class="text-[8px] md:text-[9px] font-bold text-gray-500 font-['Inter'] uppercase mb-1 block"
+                  >9. Caption (Ghi Chú)</span
+                >
+                <p
+                  class="text-[10px] md:text-xs text-gray-400 font-['Inter'] leading-tight"
+                >
+                  Nguồn ảnh: MTEC Media 2025.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-red-50 border border-red-200 p-4 rounded-xl flex items-start gap-3 md:gap-4 shadow-sm mt-4"
+        >
+          <span class="text-lg md:text-xl font-bold text-red-500 mt-0.5 md:mt-1"
+            >!</span
+          >
+          <div>
+            <h5 class="font-bold text-red-700 text-sm md:text-base">
+              DON'TS (Những Lỗi Typography Cấm Kỵ)
+            </h5>
+            <ul
+              class="list-disc pl-4 md:pl-5 text-xs md:text-sm text-red-600 mt-1 md:mt-2 space-y-1 md:space-y-1.5"
+            >
+              <li>
+                Sử dụng quá 2 Family Fonts trong 1 ấn phẩm (Chỉ dùng Montserrat
+                và Inter).
+              </li>
+              <li>
+                Dùng font có chân (Serif) hoặc viết tay (Script) trừ phi là
+                Quote đặc biệt.
+              </li>
+              <li>
+                Kéo giãn bóp méo chữ theo chiều ngang/dọc làm hỏng cấu trúc font
+                gốc.
+              </li>
+              <li>
+                Căn giữa (Center-align) một đoạn văn bản dài hơn 3 dòng (rất khó
+                đọc).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. KÍCH THƯỚC BỐ CỤC CHUẨN (VISUAL BOXES) -->
+      <section
+        class="glass-panel p-6 md:p-8 rounded-3xl shadow-lg border-t-8 border-[#3A5A9A]"
+      >
+        <h3
+          class="text-2xl md:text-3xl font-black text-[#3A5A9A] mb-6 md:mb-8 flex items-center gap-2 md:gap-3 uppercase leading-tight"
+        >
+          4. Kích Thước Canvas Cốt Lõi (10 Định Dạng)
+        </h3>
+        <p class="mb-8 text-sm md:text-base text-gray-700 leading-relaxed">
+          Các định dạng tiêu chuẩn trên nền tảng mạng xã hội.
+          <strong>Sử dụng hệ thống Grid HTML bên dưới</strong> để hình dung
+          chính xác tỷ lệ không gian (Aspect Ratio) mà từng định dạng chiếm lĩnh
+          trên màn hình.
+        </p>
+
+        <!-- Visual Shapes Grid replacing the Chart -->
+        <div
+          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-x-8 md:gap-y-12 items-end mb-10 md:mb-12 border-b border-gray-200 pb-10"
+        >
+          <!-- Square 1:1 -->
+          <div class="flex flex-col items-center w-full">
+            <div
+              class="w-24 md:w-28 lg:w-32 aspect-square bg-[#3A5A9A]/10 border-2 border-[#3A5A9A] rounded-xl flex items-center justify-center mb-4 shadow-sm transition-transform hover:-translate-y-2 hover:bg-[#3A5A9A]/20 duration-300"
+            >
+              <span class="font-black text-[#3A5A9A] text-lg md:text-xl"
+                >1:1</span
+              >
+            </div>
+            <div class="text-center">
+              <p class="font-bold text-[#0B1B3D] text-xs md:text-sm">
+                Post Vuông
+              </p>
+              <p class="text-[10px] md:text-[11px] text-gray-500 mb-1.5">
+                FB/IG Feed
+              </p>
+              <p
+                class="text-[10px] md:text-xs font-bold bg-white border border-gray-200 shadow-sm px-2 py-1 rounded inline-block text-[#3A5A9A] mt-1"
+              >
+                1080 x 1080
+              </p>
+            </div>
+          </div>
+
+          <!-- Portrait 4:5 -->
+          <div class="flex flex-col items-center w-full">
+            <div
+              class="w-24 md:w-28 lg:w-32 aspect-[4/5] bg-[#FBC02D]/20 border-2 border-[#FBC02D] rounded-xl flex items-center justify-center mb-4 shadow-sm transition-transform hover:-translate-y-2 hover:bg-[#FBC02D]/30 duration-300 relative overflow-hidden"
+            >
+              <div
+                class="absolute top-0 left-0 right-0 bg-[#FBC02D] text-[#0B1B3D] text-[8px] md:text-[9px] font-black text-center py-0.5 tracking-wider uppercase shadow-sm"
+              >
+                Tối ưu Mobile
+              </div>
+              <span class="font-black text-[#b58b1a] text-lg md:text-xl"
+                >4:5</span
+              >
+            </div>
+            <div class="text-center">
+              <p class="font-bold text-[#0B1B3D] text-xs md:text-sm">
+                Post Dọc
+              </p>
+              <p class="text-[10px] md:text-[11px] text-gray-500 mb-1.5">
+                Khuyên dùng FB/IG
+              </p>
+              <p
+                class="text-[10px] md:text-xs font-bold bg-white border border-gray-200 shadow-sm px-2 py-1 rounded inline-block text-[#b58b1a] mt-1"
+              >
+                1080 x 1350
+              </p>
+            </div>
+          </div>
+
+          <!-- Story 9:16 -->
+          <div class="flex flex-col items-center w-full">
+            <div
+              class="w-20 md:w-24 lg:w-28 aspect-[9/16] bg-[#808080]/10 border-2 border-[#808080] rounded-xl flex items-center justify-center mb-4 shadow-sm transition-transform hover:-translate-y-2 hover:bg-[#808080]/20 duration-300"
+            >
+              <span class="font-black text-[#808080] text-lg md:text-xl"
+                >9:16</span
+              >
+            </div>
+            <div class="text-center">
+              <p class="font-bold text-[#0B1B3D] text-xs md:text-sm">
+                Story / Reels
+              </p>
+              <p class="text-[10px] md:text-[11px] text-gray-500 mb-1.5">
+                Video & Tin dọc
+              </p>
+              <p
+                class="text-[10px] md:text-xs font-bold bg-white border border-gray-200 shadow-sm px-2 py-1 rounded inline-block text-[#808080] mt-1"
+              >
+                1080 x 1920
+              </p>
+            </div>
+          </div>
+
+          <!-- Link 1.91:1 -->
+          <div class="flex flex-col items-center w-full">
+            <div
+              class="w-full max-w-[140px] md:max-w-[160px] aspect-[191/100] bg-[#DEDEDE]/50 border-2 border-gray-400 rounded-xl flex items-center justify-center mb-4 shadow-sm transition-transform hover:-translate-y-2 hover:bg-[#DEDEDE] duration-300"
+            >
+              <span class="font-black text-gray-600 text-base md:text-lg"
+                >1.91:1</span
+              >
+            </div>
+            <div class="text-center">
+              <p class="font-bold text-[#0B1B3D] text-xs md:text-sm">
+                Link Preview
+              </p>
+              <p class="text-[10px] md:text-[11px] text-gray-500 mb-1.5">
+                Thumb Bài Share
+              </p>
+              <p
+                class="text-[10px] md:text-xs font-bold bg-white border border-gray-200 shadow-sm px-2 py-1 rounded inline-block text-gray-600 mt-1"
+              >
+                1200 x 630
+              </p>
+            </div>
+          </div>
+
+          <!-- Event Cover 1.9:1 -->
+          <div class="flex flex-col items-center w-full">
+            <div
+              class="w-full max-w-[160px] md:max-w-[180px] aspect-[19/10] bg-[#3A5A9A]/5 border-2 border-dashed border-[#3A5A9A] rounded-xl flex items-center justify-center mb-4 shadow-sm transition-transform hover:-translate-y-2 hover:bg-[#3A5A9A]/10 duration-300"
+            >
+              <span class="font-black text-[#3A5A9A] text-base md:text-lg"
+                >1.9:1</span
+              >
+            </div>
+            <div class="text-center">
+              <p class="font-bold text-[#0B1B3D] text-xs md:text-sm">
+                Event Cover
+              </p>
+              <p class="text-[10px] md:text-[11px] text-gray-500 mb-1.5">
+                Ảnh bìa Sự kiện FB
+              </p>
+              <p
+                class="text-[10px] md:text-xs font-bold bg-white border border-gray-200 shadow-sm px-2 py-1 rounded inline-block text-[#3A5A9A] mt-1"
+              >
+                1920 x 1005
+              </p>
+            </div>
+          </div>
+
+          <!-- FB Cover 2.6:1 -->
+          <div class="flex flex-col items-center w-full">
+            <div
+              class="w-full max-w-[180px] md:max-w-[200px] aspect-[26/10] bg-[#54A6CC]/10 border-2 border-[#54A6CC] rounded-xl flex items-center justify-center mb-4 shadow-sm transition-transform hover:-translate-y-2 hover:bg-[#54A6CC]/20 duration-300 relative"
+            >
+              <span
+                class="absolute -top-2 -right-2 bg-red-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded animate-pulse shadow"
+                >Mới</span
+              >
+              <span class="font-black text-[#54A6CC] text-base md:text-lg"
+                >2.6:1</span
+              >
+            </div>
+            <div class="text-center">
+              <p class="font-bold text-[#0B1B3D] text-xs md:text-sm">
+                FB Cover
+              </p>
+              <p class="text-[10px] md:text-[11px] text-gray-500 mb-1.5">
+                Ảnh bìa Fanpage
+              </p>
+              <p
+                class="text-[10px] md:text-xs font-bold bg-white border border-gray-200 shadow-sm px-2 py-1 rounded inline-block text-[#54A6CC] mt-1"
+              >
+                1920 x 730
+              </p>
+            </div>
+          </div>
+
+          <!-- Avatar 1:1 Circular -->
+          <div class="flex flex-col items-center w-full">
+            <div
+              class="w-24 md:w-28 lg:w-32 aspect-square bg-[#0B1B3D]/5 border-2 border-dashed border-[#0B1B3D] rounded-full flex items-center justify-center mb-4 shadow-sm transition-transform hover:-translate-y-2 hover:bg-[#0B1B3D]/10 duration-300"
+            >
+              <span
+                class="font-black text-[#0B1B3D] text-sm md:text-base text-center"
+                >1:1<br /><span class="text-[10px]">Cắt Tròn</span></span
+              >
+            </div>
+            <div class="text-center">
+              <p class="font-bold text-[#0B1B3D] text-xs md:text-sm">
+                Ảnh Đại Diện
+              </p>
+              <p class="text-[10px] md:text-[11px] text-gray-500 mb-1.5">
+                Avatar Page/Group
+              </p>
+              <p
+                class="text-[10px] md:text-xs font-bold bg-white border border-gray-200 shadow-sm px-2 py-1 rounded inline-block text-[#0B1B3D] mt-1"
+              >
+                1080 x 1080
+              </p>
+            </div>
+          </div>
+
+          <!-- Video 16:9 -->
+          <div class="flex flex-col items-center w-full">
+            <div
+              class="w-full max-w-[150px] md:max-w-[170px] aspect-video bg-[#FBC02D]/10 border-2 border-[#FBC02D] rounded-xl flex items-center justify-center mb-4 shadow-sm transition-transform hover:-translate-y-2 hover:bg-[#FBC02D]/20 duration-300"
+            >
+              <span class="font-black text-[#b58b1a] text-lg md:text-xl"
+                >16:9</span
+              >
+            </div>
+            <div class="text-center">
+              <p class="font-bold text-[#0B1B3D] text-xs md:text-sm">
+                Video Ngang
+              </p>
+              <p class="text-[10px] md:text-[11px] text-gray-500 mb-1.5">
+                Youtube / FB Watch
+              </p>
+              <p
+                class="text-[10px] md:text-xs font-bold bg-white border border-gray-200 shadow-sm px-2 py-1 rounded inline-block text-[#b58b1a] mt-1"
+              >
+                1920 x 1080
+              </p>
+            </div>
+          </div>
+
+          <!-- Carousel 2:1 -->
+          <div class="flex flex-col items-center w-full">
+            <div
+              class="w-full max-w-[160px] md:max-w-[180px] aspect-[2/1] bg-white border-2 border-[#808080] rounded-xl flex mb-4 shadow-sm transition-transform hover:-translate-y-2 hover:shadow-md duration-300 overflow-hidden relative"
+            >
+              <div
+                class="w-1/2 h-full bg-[#808080]/10 flex items-center justify-center border-r-2 border-dashed border-[#808080]"
+              >
+                <span class="font-black text-[#808080] text-sm">1</span>
+              </div>
+              <div
+                class="w-1/2 h-full bg-[#808080]/10 flex items-center justify-center"
+              >
+                <span class="font-black text-[#808080] text-sm">2</span>
+              </div>
+              <div
+                class="absolute inset-0 flex items-center justify-center pointer-events-none"
+              >
+                <span
+                  class="font-black text-gray-800 text-lg md:text-xl drop-shadow-md bg-white/80 px-2 py-1 rounded-lg"
+                  >2:1</span
+                >
+              </div>
+            </div>
+            <div class="text-center">
+              <p class="font-bold text-[#0B1B3D] text-xs md:text-sm">
+                Slide Liền Mạch
+              </p>
+              <p class="text-[10px] md:text-[11px] text-gray-500 mb-1.5">
+                Carousel 2 khung
+              </p>
+              <p
+                class="text-[10px] md:text-xs font-bold bg-white border border-gray-200 shadow-sm px-2 py-1 rounded inline-block text-[#808080] mt-1"
+              >
+                2160 x 1080
+              </p>
+            </div>
+          </div>
+
+          <!-- Infographic 1:2 -->
+          <div class="flex flex-col items-center w-full">
+            <div
+              class="w-16 md:w-20 lg:w-24 aspect-[1/2] bg-[#DEDEDE]/50 border-2 border-gray-400 rounded-xl flex items-center justify-center mb-4 shadow-sm transition-transform hover:-translate-y-2 hover:bg-[#DEDEDE] duration-300"
+            >
+              <span class="font-black text-gray-600 text-lg md:text-xl"
+                >1:2</span
+              >
+            </div>
+            <div class="text-center">
+              <p class="font-bold text-[#0B1B3D] text-xs md:text-sm">
+                Infographic Dọc
+              </p>
+              <p class="text-[10px] md:text-[11px] text-gray-500 mb-1.5">
+                Pinterest / Ảnh Dài
+              </p>
+              <p
+                class="text-[10px] md:text-xs font-bold bg-white border border-gray-200 shadow-sm px-2 py-1 rounded inline-block text-gray-600 mt-1"
+              >
+                1080 x 2160
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-gray-900 to-[#0B1B3D] text-white p-5 md:p-8 rounded-2xl flex flex-col md:flex-row items-center gap-6 md:gap-8 shadow-xl"
+        >
+          <div class="flex-1 text-center md:text-left">
+            <h4
+              class="font-black text-[#FBC02D] text-lg md:text-2xl mb-2 md:mb-3 flex items-center justify-center md:justify-start gap-2"
+            >
+              <span class="text-xl md:text-2xl">⚠️</span> QUY TẮC SAFE ZONE
+            </h4>
+            <p class="text-xs md:text-sm text-gray-300 mb-4 leading-relaxed">
+              Ứng dụng Facebook/IG thường tự động
+              <strong>CROP (cắt lẹm)</strong> viền ảnh. Đặc biệt, ảnh dọc 4:5 sẽ
+              bị cắt thành vuông 1:1 khi hiển thị trong IG Profile Grid.
+            </p>
+            <div
+              class="inline-flex items-center gap-2 bg-red-500/20 px-3 md:px-4 py-1.5 md:py-2 rounded-lg border border-red-500/50 shadow-inner"
+            >
+              <div
+                class="w-2 h-2 md:w-3 md:h-3 bg-red-500 rounded-full animate-pulse shadow-[0_0_8px_red]"
+              ></div>
+              <span
+                class="text-xs md:text-sm font-bold text-white tracking-wide"
+                >Viền an toàn tối thiểu: 60px</span
+              >
+            </div>
+          </div>
+          <div
+            class="w-40 h-40 md:w-56 md:h-56 bg-gray-800 border-4 border-gray-600 relative flex items-center justify-center rounded-xl overflow-hidden shrink-0 shadow-inner group"
+          >
+            <div
+              class="absolute top-0 left-0 right-0 h-6 md:h-8 bg-red-500/30 border-b border-red-500/50 flex justify-center items-center opacity-80 group-hover:opacity-100 transition-opacity"
+            >
+              <span
+                class="text-[7px] md:text-[8px] text-red-100 font-bold tracking-widest uppercase"
+                >Dễ bị cắt xén</span
+              >
+            </div>
+            <div
+              class="absolute bottom-0 left-0 right-0 h-6 md:h-8 bg-red-500/30 border-t border-red-500/50 flex justify-center items-center opacity-80 group-hover:opacity-100 transition-opacity"
+            >
+              <span
+                class="text-[7px] md:text-[8px] text-red-100 font-bold tracking-widest uppercase"
+                >Dễ bị cắt xén</span
+              >
+            </div>
+            <div
+              class="absolute top-6 bottom-6 md:top-8 md:bottom-8 left-3 right-3 md:left-4 md:right-4 border-2 border-dashed border-[#FBC02D] bg-[#3A5A9A]/30 flex items-center justify-center rounded transition-all group-hover:bg-[#3A5A9A]/50"
+            >
+              <div class="text-center p-1 md:p-2">
+                <span
+                  class="block text-[#FBC02D] font-black text-xs md:text-sm uppercase tracking-widest mb-0.5 md:mb-1"
+                  >Safe Zone</span
+                >
+                <span class="block text-[8px] md:text-[10px] text-gray-200"
+                  >Tất cả Text & Logo<br />nằm lọt lòng ở đây</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HÌNH ẢNH NHẬN DIỆN (KEY VISUALS) & BỐ CỤC CHUYÊN SÂU (8 LƯỚI) -->
+      <section
+        class="glass-panel p-6 md:p-8 rounded-3xl shadow-lg border-t-8 border-[#FBC02D]"
+      >
+        <div class="mb-12 border-b border-gray-200 pb-12">
+          <h3
+            class="text-2xl md:text-3xl font-black text-[#3A5A9A] mb-4 md:mb-6 flex items-center gap-2 md:gap-3 uppercase leading-tight"
+          >
+            5. Kiến Trúc Key Visuals & Bố Cục
+          </h3>
+          <p
+            class="mb-6 md:mb-8 text-sm md:text-base text-gray-700 leading-relaxed max-w-3xl"
+          >
+            Thiết kế Poster/Sự kiện bắt buộc phải có chiều sâu 3 lớp (Layering).
+            Bố cục (Layout) không ngẫu nhiên mà tuân theo 8 mô hình hình học đã
+            được chứng minh chuẩn UX/UI.
+          </p>
+
+          <div
+            class="w-full h-[300px] md:h-[400px] bg-[#E8EDF2] rounded-2xl border border-gray-300 relative overflow-hidden flex items-center justify-center kv-container perspective-[1000px] shadow-inner cursor-pointer group mb-12"
+          >
+            <div
+              class="absolute top-3 left-3 md:top-4 md:left-4 bg-white/90 px-2 md:px-3 py-1 rounded text-[10px] md:text-xs font-bold shadow text-gray-600 z-50 flex items-center gap-1"
+            >
+              <span
+                class="animate-ping w-1.5 h-1.5 bg-green-500 rounded-full inline-block"
+              ></span>
+              Hover/Chạm tách lớp 3D
+            </div>
+
+            <div
+              class="absolute w-[85%] h-[75%] md:w-[80%] md:h-[70%] bg-[#0B1B3D] rounded-xl shadow-lg flex items-center justify-center kv-layer kv-layer-1 transition-all duration-500"
+              style="transform: translateZ(-50px)"
+            >
+              <div
+                class="w-full h-full opacity-20"
+                style="
+                  background-image: radial-gradient(
+                    circle at 15px 15px,
+                    #54a6cc 1.5px,
+                    transparent 0
+                  );
+                  background-size: 30px 30px;
+                "
+              ></div>
+              <span
+                class="absolute top-2 left-2 text-[#54A6CC] text-[8px] md:text-[10px] font-bold tracking-widest bg-black/40 px-1.5 rounded"
+                >LAYER 1: BG / EFFECTS</span
+              >
+            </div>
+
+            <div
+              class="absolute w-[85%] h-[75%] md:w-[80%] md:h-[70%] bg-transparent rounded-xl flex items-center justify-center kv-layer kv-layer-2 border-2 border-dashed border-[#FBC02D]/40 transition-all duration-500"
+              style="transform: translateZ(0)"
+            >
+              <div
+                class="w-24 h-32 md:w-32 md:h-40 bg-gray-400 rounded-lg shadow-2xl overflow-hidden relative mr-12 md:mr-20 border border-gray-300"
+              >
+                <div
+                  class="absolute inset-0 bg-cover bg-center"
+                  style="
+                    background-image: url(&quot;https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80&quot;);
+                  "
+                ></div>
+              </div>
+              <div
+                class="w-32 h-10 md:w-48 md:h-16 border-2 border-[#FBC02D] rounded-full absolute transform rotate-12 -translate-x-6 md:-translate-x-10 opacity-80"
+              ></div>
+              <span
+                class="absolute top-2 left-2 text-[#FBC02D] text-[8px] md:text-[10px] font-bold tracking-widest bg-black/60 px-1.5 py-0.5 rounded shadow"
+                >LAYER 2: SUBJECT</span
+              >
+            </div>
+
+            <div
+              class="absolute w-[85%] h-[75%] md:w-[80%] md:h-[70%] bg-transparent flex items-end justify-start p-4 md:p-6 kv-layer kv-layer-3 border border-white/20 transition-all duration-500 pointer-events-none"
+              style="transform: translateZ(50px)"
+            >
+              <div
+                class="w-2/3 md:w-1/2 h-[60%] md:h-1/2 bg-white/40 backdrop-blur-md border border-white/60 rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.25)] p-3 md:p-4"
+              >
+                <div
+                  class="w-8 md:w-12 h-2 md:h-3 bg-[#3A5A9A] rounded-full mb-2"
+                ></div>
+                <div
+                  class="w-full h-4 md:h-6 bg-[#0B1B3D] rounded-md mb-2"
+                ></div>
+                <div
+                  class="w-2/3 h-4 md:h-6 bg-[#0B1B3D] rounded-md mb-3 md:mb-4"
+                ></div>
+                <div
+                  class="w-16 md:w-24 h-6 md:h-8 bg-[#FBC02D] rounded-lg shadow-sm"
+                ></div>
+              </div>
+              <span
+                class="absolute top-2 right-2 text-white text-[8px] md:text-[10px] font-bold tracking-widest bg-[#3A5A9A] px-1.5 py-0.5 md:px-2 md:py-1 rounded shadow-md"
+                >LAYER 3: GLASSMORPHISM</span
+              >
+            </div>
+          </div>
+
+          <!-- 8 Layout Systems -->
+          <h4
+            class="font-bold text-xl text-[#0B1B3D] border-l-4 border-[#FBC02D] pl-3 mb-6 uppercase"
+          >
+            8 Hệ Thống Bố Cục Lưới (Layout Grids)
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div
+              class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm flex flex-col h-full"
+            >
+              <div
+                class="relative w-full aspect-[4/3] bg-gray-50 layout-grid-bg"
+              >
+                <div
+                  class="absolute right-[10%] top-[15%] bottom-[15%] w-[30%] bg-gradient-to-t from-gray-400 to-gray-300 rounded shadow border border-gray-400 flex items-center justify-center"
+                >
+                  <span class="text-[10px] font-bold text-gray-600">IMG</span>
+                </div>
+                <div
+                  class="absolute left-[10%] top-1/2 -translate-y-1/2 w-[45%] bg-[#3A5A9A]/90 p-2 rounded backdrop-blur-sm"
+                >
+                  <div class="w-full h-2 bg-white/80 rounded mb-1"></div>
+                  <div class="w-2/3 h-2 bg-white/80 rounded"></div>
+                </div>
+              </div>
+              <div class="p-3 flex-grow">
+                <h5 class="font-bold text-[#3A5A9A] text-sm mb-1">
+                  1. Rule of Thirds (1/3)
+                </h5>
+                <p class="text-[10px] text-gray-600">
+                  Chia ảnh 3 phần, lệch Text trái, IMG phải. Cân bằng động tốt
+                  nhất.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm flex flex-col h-full"
+            >
+              <div
+                class="relative w-full aspect-[4/3] bg-[#0B1B3D] flex items-center justify-center"
+              >
+                <div
+                  class="absolute w-20 h-20 border border-[#54A6CC]/30 rounded-full"
+                ></div>
+                <div class="z-10 text-center w-full px-4">
+                  <div
+                    class="w-16 h-3 bg-[#FBC02D] rounded mb-1 mx-auto shadow-[0_0_10px_#FBC02D]"
+                  ></div>
+                  <div class="w-10 h-2 bg-white/80 rounded mx-auto mb-2"></div>
+                  <div class="w-12 h-12 bg-white/20 rounded-full mx-auto"></div>
+                </div>
+              </div>
+              <div class="p-3 flex-grow">
+                <h5 class="font-bold text-[#3A5A9A] text-sm mb-1">
+                  2. Center (Tâm Điểm)
+                </h5>
+                <p class="text-[10px] text-gray-600">
+                  Tập trung ánh nhìn vào giữa. Tốt cho Logo, câu Quote, Thông
+                  báo.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm flex flex-col h-full"
+            >
+              <div
+                class="relative w-full aspect-[4/3] bg-gray-100 overflow-hidden"
+              >
+                <div
+                  class="absolute top-1/2 left-1/2 w-[150%] h-6 bg-[#3A5A9A]/10 transform -translate-x-1/2 -translate-y-1/2 -rotate-12 border-y border-[#3A5A9A]/30"
+                ></div>
+                <div
+                  class="absolute top-[20%] left-[10%] w-[40%] bg-white p-2 rounded shadow border-l-2 border-[#FBC02D]"
+                >
+                  <div class="w-full h-2 bg-[#0B1B3D] rounded mb-1"></div>
+                </div>
+                <div
+                  class="absolute bottom-[10%] right-[10%] w-12 h-12 bg-gray-400 rounded-full shadow border-2 border-white diagonal-stripes"
+                ></div>
+              </div>
+              <div class="p-3 flex-grow">
+                <h5 class="font-bold text-[#3A5A9A] text-sm mb-1">
+                  3. Diagonal (Đường Chéo)
+                </h5>
+                <p class="text-[10px] text-gray-600">
+                  Tạo góc chéo từ dưới lên. Cảm giác tốc độ, hành động, đậm chất
+                  Tech.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm flex flex-col h-full"
+            >
+              <div class="relative w-full aspect-[4/3] bg-gray-50 p-2">
+                <div
+                  class="absolute top-[20%] left-[15%] right-[15%] h-px bg-[#FBC02D] border-t border-dashed border-[#FBC02D]"
+                ></div>
+                <div
+                  class="absolute top-[20%] right-[15%] w-px h-[60%] bg-[#FBC02D] transform rotate-[65deg] origin-top-right border-l border-dashed border-[#FBC02D]"
+                ></div>
+                <div
+                  class="absolute bottom-[20%] left-[15%] right-[15%] h-px bg-[#FBC02D] border-t border-dashed border-[#FBC02D]"
+                ></div>
+                <div
+                  class="absolute top-[10%] left-[10%] bg-white px-1 py-0.5 rounded shadow text-[6px] font-bold"
+                >
+                  1
+                </div>
+                <div
+                  class="absolute top-[10%] right-[10%] bg-white px-1 py-0.5 rounded shadow text-[6px] font-bold"
+                >
+                  2
+                </div>
+                <div
+                  class="absolute bottom-[10%] left-[10%] bg-gray-300 px-1 py-2 rounded shadow text-[6px] font-bold"
+                >
+                  3
+                </div>
+                <div
+                  class="absolute bottom-[10%] right-[10%] bg-[#3A5A9A] text-white px-2 py-1 rounded shadow text-[6px] font-bold"
+                >
+                  4
+                </div>
+              </div>
+              <div class="p-3 flex-grow">
+                <h5 class="font-bold text-[#3A5A9A] text-sm mb-1">
+                  4. Z-Pattern (Chữ Z)
+                </h5>
+                <p class="text-[10px] text-gray-600">
+                  Mắt lướt: Logo -> Tiêu đề -> Ảnh -> Nút. Tối ưu chuyển đổi
+                  (CTA).
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm flex flex-col h-full"
+            >
+              <div
+                class="relative w-full aspect-[4/3] bg-white border-b border-gray-200 flex"
+              >
+                <div
+                  class="w-[15%] h-full bg-[#3A5A9A]/10 border-r border-[#3A5A9A]/20"
+                ></div>
+                <div class="flex-1 p-2 flex flex-col gap-2">
+                  <div class="w-full h-3 bg-[#3A5A9A] rounded"></div>
+                  <div class="w-3/4 h-2 bg-gray-300 rounded"></div>
+                  <div class="w-1/2 h-2 bg-gray-300 rounded"></div>
+                </div>
+              </div>
+              <div class="p-3 flex-grow">
+                <h5 class="font-bold text-[#3A5A9A] text-sm mb-1">
+                  5. F-Pattern (Chữ F)
+                </h5>
+                <p class="text-[10px] text-gray-600">
+                  Dành cho bài nhiều Text. Lề trái nặng, các dòng dài ngắn không
+                  đều.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm flex flex-col h-full"
+            >
+              <div
+                class="relative w-full aspect-[4/3] bg-gray-100 flex p-1 gap-1"
+              >
+                <div
+                  class="w-[61.8%] h-full bg-gradient-to-br from-gray-300 to-gray-400 rounded flex items-center justify-center"
+                >
+                  <span class="text-[8px] font-bold text-white">IMG</span>
+                </div>
+                <div class="flex-1 flex flex-col gap-1">
+                  <div class="flex-1 bg-[#3A5A9A] rounded"></div>
+                  <div class="flex-1 flex gap-1">
+                    <div class="flex-1 bg-[#FBC02D] rounded"></div>
+                    <div class="flex-1 bg-[#DEDEDE] rounded"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-3 flex-grow">
+                <h5 class="font-bold text-[#3A5A9A] text-sm mb-1">
+                  6. Golden Ratio
+                </h5>
+                <p class="text-[10px] text-gray-600">
+                  Tỷ lệ vàng 1:1.618. Hình khối chia tỉ lệ tự nhiên, cực kỳ
+                  thuận mắt.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm flex flex-col h-full"
+            >
+              <div
+                class="relative w-full aspect-[4/3] bg-gray-50 p-2 grid grid-cols-3 gap-1 grid-rows-2"
+              >
+                <div class="bg-white border border-gray-200 rounded"></div>
+                <div class="bg-white border border-gray-200 rounded"></div>
+                <div class="bg-white border border-gray-200 rounded"></div>
+                <div
+                  class="col-span-2 bg-[#3A5A9A]/10 border border-[#3A5A9A]/20 rounded"
+                ></div>
+                <div
+                  class="bg-[#FBC02D]/50 border border-[#FBC02D] rounded"
+                ></div>
+              </div>
+              <div class="p-3 flex-grow">
+                <h5 class="font-bold text-[#3A5A9A] text-sm mb-1">
+                  7. Modular Grid
+                </h5>
+                <p class="text-[10px] text-gray-600">
+                  Chia khung ảnh thành lưới ô vuông/chữ nhật đều nhau. Tốt cho
+                  Index/Info.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm flex flex-col h-full"
+            >
+              <div class="relative w-full aspect-[4/3] bg-white flex">
+                <div
+                  class="w-1/2 h-full bg-[#0B1B3D] flex items-center justify-center p-2"
+                >
+                  <div class="w-full h-8 bg-[#3A5A9A] rounded"></div>
+                </div>
+                <div
+                  class="w-1/2 h-full bg-gray-200 flex items-center justify-center p-2"
+                >
+                  <div class="w-10 h-10 rounded-full bg-white shadow"></div>
+                </div>
+              </div>
+              <div class="p-3 flex-grow">
+                <h5 class="font-bold text-[#3A5A9A] text-sm mb-1">
+                  8. Split Screen 50/50
+                </h5>
+                <p class="text-[10px] text-gray-600">
+                  Cắt đôi khung hình dọc. Tương phản cực mạnh giữa Text khối và
+                  Ảnh chân dung.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PHOTOGRAPHY GUIDELINES -->
+      <section
+        class="glass-panel p-6 md:p-8 rounded-3xl shadow-lg border-t-8 border-[#DEDEDE]"
+      >
+        <h3
+          class="text-2xl md:text-3xl font-black text-[#3A5A9A] mb-4 md:mb-6 flex items-center gap-2 md:gap-3 uppercase leading-tight"
+        >
+          6. Quy Chuẩn Nhiếp Ảnh (Photography)
+        </h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+          <div
+            class="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-green-200"
+          >
+            <div
+              class="flex items-center gap-3 mb-4 border-b border-green-100 pb-2"
+            >
+              <div
+                class="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xl font-bold"
+              >
+                ✓
+              </div>
+              <h4 class="font-black text-green-700 text-xl uppercase">
+                DOs (Bắt Buộc)
+              </h4>
+            </div>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-start gap-2">
+                <div
+                  class="mt-1 w-1.5 h-1.5 rounded-full bg-green-500 shrink-0"
+                ></div>
+                <div>
+                  <strong>Tương tác thực:</strong> Sinh viên đang code, cười
+                  thảo luận. Góc qua vai.
+                </div>
+              </li>
+              <li class="flex items-start gap-2">
+                <div
+                  class="mt-1 w-1.5 h-1.5 rounded-full bg-green-500 shrink-0"
+                ></div>
+                <div>
+                  <strong>Sáng định hướng:</strong> LED màu Teal/Orange đánh ven
+                  tóc tạo chất Tech.
+                </div>
+              </li>
+              <li class="flex items-start gap-2">
+                <div
+                  class="mt-1 w-1.5 h-1.5 rounded-full bg-green-500 shrink-0"
+                ></div>
+                <div>
+                  <strong>Xóa phông mờ:</strong> Khẩu độ lớn (f/1.8) tạo vùng
+                  trống ghép Text.
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-red-200"
+          >
+            <div
+              class="flex items-center gap-3 mb-4 border-b border-red-100 pb-2"
+            >
+              <div
+                class="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xl font-bold"
+              >
+                ✗
+              </div>
+              <h4 class="font-black text-red-700 text-xl uppercase">
+                DON'Ts (Cấm Kỵ)
+              </h4>
+            </div>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-start gap-2">
+                <div
+                  class="mt-1 w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"
+                ></div>
+                <div>
+                  <strong>Stock giả tạo:</strong> Không dùng ảnh 3D robot hay
+                  ảnh tây mặc vest.
+                </div>
+              </li>
+              <li class="flex items-start gap-2">
+                <div
+                  class="mt-1 w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"
+                ></div>
+                <div>
+                  <strong>Cảnh lộn xộn:</strong> Rác, dây điện rối rắm ở
+                  background.
+                </div>
+              </li>
+              <li class="flex items-start gap-2">
+                <div
+                  class="mt-1 w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"
+                ></div>
+                <div>
+                  <strong>Lạm dụng Filter:</strong> Ám vàng/xanh quá mức làm mất
+                  màu nhận diện CLB.
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. DESIGN WORKFLOW -->
+      <section
+        class="glass-panel p-6 md:p-8 rounded-3xl shadow-lg border-t-8 border-[#3A5A9A]"
+      >
+        <h3
+          class="text-2xl md:text-3xl font-black text-[#3A5A9A] mb-8 flex items-center gap-2 md:gap-3 uppercase leading-tight"
+        >
+          7. Quy Trình Phối Hợp & SLA
+        </h3>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+          <div
+            class="bg-white p-4 rounded-xl border-t-4 border-[#808080] shadow-sm"
+          >
+            <h4 class="font-bold text-[#0B1B3D]">1. Brief</h4>
+            <p class="text-[11px] text-gray-600 mt-1">
+              Content tạo Trello Card (Text, Moodboard).
+            </p>
+            <span class="text-[9px] bg-gray-100 px-2 rounded mt-2 inline-block"
+              >SLA: T-5</span
+            >
+          </div>
+          <div
+            class="bg-white p-4 rounded-xl border-t-4 border-[#54A6CC] shadow-sm"
+          >
+            <h4 class="font-bold text-[#0B1B3D]">2. Draft</h4>
+            <p class="text-[11px] text-gray-600 mt-1">
+              Design chọn Layout, Typo, góc chụp.
+            </p>
+            <span
+              class="text-[9px] bg-blue-50 text-blue-500 px-2 rounded mt-2 inline-block"
+              >SLA: T-3</span
+            >
+          </div>
+          <div
+            class="bg-white p-4 rounded-xl border-t-4 border-[#FBC02D] shadow-sm"
+          >
+            <h4 class="font-bold text-[#0B1B3D]">3. Detail</h4>
+            <p class="text-[11px] text-gray-600 mt-1">
+              Ghép Effects, Glassmorphism, Color Rule.
+            </p>
+            <span
+              class="text-[9px] bg-yellow-50 text-yellow-600 px-2 rounded mt-2 inline-block"
+              >SLA: T-2</span
+            >
+          </div>
+          <div
+            class="bg-white p-4 rounded-xl border-t-4 border-red-400 shadow-sm"
+          >
+            <h4 class="font-bold text-[#0B1B3D]">4. Revise</h4>
+            <p class="text-[11px] text-gray-600 mt-1">
+              Duyệt chéo. Sửa Safe zone, Typo.
+            </p>
+            <span
+              class="text-[9px] bg-red-50 text-red-500 px-2 rounded mt-2 inline-block"
+              >SLA: T-1 (Max 2 lần)</span
+            >
+          </div>
+          <div
+            class="bg-white p-4 rounded-xl border-t-4 border-[#3A5A9A] shadow-sm"
+          >
+            <h4 class="font-bold text-[#0B1B3D]">5. Export</h4>
+            <p class="text-[11px] text-gray-600 mt-1">
+              Xuất PNG chuẩn, lên Drive Drive chung.
+            </p>
+            <span
+              class="text-[9px] bg-blue-50 text-[#3A5A9A] px-2 rounded mt-2 inline-block"
+              >SLA: Ngày T</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. HỆ THỐNG TEMPLATE (10 Tùy chọn) -->
+      <section
+        class="glass-panel p-6 md:p-8 rounded-3xl shadow-lg bg-gradient-to-br from-[#0B1B3D] to-[#3A5A9A] text-white border border-white/20"
+      >
+        <h3
+          class="text-2xl md:text-3xl font-black text-white mb-6 uppercase text-glow leading-tight"
+        >
+          8. Hệ Thống 10 Template Định Hướng
+        </h3>
+
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+          <div
+            class="bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl hover:bg-white/20 transition-colors"
+          >
+            <div
+              class="h-16 bg-[#0B1B3D] rounded flex items-center justify-center mb-2"
+            >
+              <span class="font-black text-[#FBC02D]">EVENT</span>
+            </div>
+            <h4 class="font-bold text-[#FBC02D] text-xs">1. Sự Kiện</h4>
+          </div>
+          <div
+            class="bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl hover:bg-white/20 transition-colors"
+          >
+            <div
+              class="h-16 bg-[#3A5A9A] rounded flex items-center justify-center mb-2"
+            >
+              <span class="font-bold border px-1">JOIN</span>
+            </div>
+            <h4 class="font-bold text-[#FBC02D] text-xs">2. Tuyển Dụng</h4>
+          </div>
+          <div
+            class="bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl hover:bg-white/20 transition-colors"
+          >
+            <div class="h-16 bg-white/20 rounded flex gap-1 p-1 mb-2">
+              <div class="flex-1 bg-white/80 rounded"></div>
+              <div class="w-1/3 bg-white/40 rounded"></div>
+            </div>
+            <h4 class="font-bold text-[#FBC02D] text-xs">3. Kiến Thức</h4>
+          </div>
+          <div
+            class="bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl hover:bg-white/20 transition-colors"
+          >
+            <div
+              class="h-16 bg-gray-400 rounded flex items-center justify-center mb-2"
+            >
+              📷
+            </div>
+            <h4 class="font-bold text-[#FBC02D] text-xs">4. Hình Ảnh</h4>
+          </div>
+          <div
+            class="bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl hover:bg-white/20 transition-colors"
+          >
+            <div
+              class="h-16 bg-[#FBC02D] rounded flex items-center justify-center text-[#3A5A9A] font-black text-2xl mb-2"
+            >
+              ?
+            </div>
+            <h4 class="font-bold text-white text-xs">5. Minigame</h4>
+          </div>
+          <div
+            class="bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl hover:bg-white/20 transition-colors"
+          >
+            <div
+              class="h-16 bg-white/10 rounded flex flex-col justify-center p-2 mb-2 gap-1"
+            >
+              <div class="w-full h-1 bg-white rounded"></div>
+              <div class="w-2/3 h-1 bg-white/50 rounded"></div>
+              <div class="w-full h-1 bg-white rounded mt-1"></div>
+            </div>
+            <h4 class="font-bold text-[#54A6CC] text-xs">6. Q&A / Phỏng Vấn</h4>
+          </div>
+          <div
+            class="bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl hover:bg-white/20 transition-colors"
+          >
+            <div
+              class="h-16 bg-gradient-to-br from-[#FBC02D] to-[#cfa65b] rounded flex items-center justify-center text-white mb-2 text-xl"
+            >
+              🏆
+            </div>
+            <h4 class="font-bold text-[#54A6CC] text-xs">7. Vinh Danh</h4>
+          </div>
+          <div
+            class="bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl hover:bg-white/20 transition-colors"
+          >
+            <div
+              class="h-16 bg-red-500/20 border border-red-500/50 rounded flex items-center justify-center mb-2"
+            >
+              <div
+                class="w-0 h-0 border-t-4 border-b-4 border-l-6 border-transparent border-l-red-500"
+              ></div>
+            </div>
+            <h4 class="font-bold text-[#54A6CC] text-xs">8. Video Cover</h4>
+          </div>
+          <div
+            class="bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl hover:bg-white/20 transition-colors"
+          >
+            <div
+              class="h-16 bg-white rounded flex items-center justify-center text-black font-comic mb-2 text-xs"
+            >
+              Meme!
+            </div>
+            <h4 class="font-bold text-[#54A6CC] text-xs">9. Giải Trí/Comic</h4>
+          </div>
+          <div
+            class="bg-white/10 backdrop-blur-sm border border-white/20 p-4 rounded-xl hover:bg-white/20 transition-colors"
+          >
+            <div
+              class="h-16 bg-red-600 rounded flex items-center justify-center text-yellow-300 text-lg mb-2"
+            >
+              🏮
+            </div>
+            <h4 class="font-bold text-[#54A6CC] text-xs">10. Lễ Tết</h4>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer
+      class="text-center py-6 md:py-8 text-gray-500 text-xs md:text-sm border-t border-gray-200 mt-6 md:mt-10 px-4"
+    >
+      <p class="font-bold text-[#3A5A9A] mb-1">
+        © 2026 CLB Truyền Thông & Công Nghệ MTEC NTTU.
+      </p>
+      <p>
+        Tài liệu lưu hành nội bộ thuộc quyền quản lý của Truyền Thông và Sự
+        Kiện.
+      </p>
+    </footer>
+
+    <script>
+      function wrapLabel(label) {
+        if (label.length <= 16) return label;
+        const words = label.split(" ");
+        const lines = [];
+        let currentLine = "";
+        for (const word of words) {
+          if ((currentLine + word).length > 16) {
+            if (currentLine) lines.push(currentLine.trim());
+            currentLine = word + " ";
+          } else {
+            currentLine += word + " ";
+          }
+        }
+        if (currentLine) lines.push(currentLine.trim());
+        return lines.length > 1 ? lines : lines[0];
+      }
+
+      const commonTooltipConfig = {
+        callbacks: {
+          title: function (tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+              return label.join(" ");
+            } else {
+              return label;
+            }
+          },
+        },
+      };
+
+      const ctxPhilosophy = document
+        .getElementById("philosophyChart")
+        .getContext("2d");
+      new Chart(ctxPhilosophy, {
+        type: "doughnut",
+        data: {
+          labels: [
+            wrapLabel("Công Nghệ (Logic)"),
+            wrapLabel("Truyền Thông (Sáng Tạo)"),
+          ],
+          datasets: [
+            {
+              data: [50, 50],
+              backgroundColor: ["#3A5A9A", "#FBC02D"],
+              borderWidth: 0,
+              hoverOffset: 5,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "70%",
+          plugins: {
+            legend: {
+              position: "right",
+              labels: { font: { family: "Inter", size: 11 } },
+            },
+            tooltip: commonTooltipConfig,
+          },
+        },
+      });
+
+      const ctxColor = document
+        .getElementById("colorRuleChart")
+        .getContext("2d");
+      new Chart(ctxColor, {
+        type: "pie",
+        data: {
+          labels: [
+            wrapLabel("Blue (#3A5A9A)"),
+            wrapLabel("Light Gray (#DEDEDE)"),
+            wrapLabel("Gray (#808080)"),
+            wrapLabel("Yellow (#FBC02D)"),
+          ],
+          datasets: [
+            {
+              data: [50, 30, 10, 10],
+              backgroundColor: ["#3A5A9A", "#DEDEDE", "#808080", "#FBC02D"],
+              borderWidth: 2,
+              borderColor: "#ffffff",
+              hoverOffset: 5,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "right",
+              labels: { font: { family: "Inter", size: 11 } },
+            },
+            tooltip: commonTooltipConfig,
+          },
+        },
+      });
+
+      const ctxTypography = document
+        .getElementById("typographyChart")
+        .getContext("2d");
+      new Chart(ctxTypography, {
+        type: "bar",
+        data: {
+          labels: [
+            wrapLabel("H1 Title"),
+            wrapLabel("H2 Subtitle"),
+            wrapLabel("Lead Para"),
+            wrapLabel("H3 Section"),
+            wrapLabel("Body Text"),
+            wrapLabel("Button"),
+            wrapLabel("Blockquote"),
+            wrapLabel("Overline"),
+            wrapLabel("Caption"),
+          ],
+          datasets: [
+            {
+              label: "Font Size (px)",
+              data: [72, 48, 32, 28, 24, 20, 20, 16, 14],
+              backgroundColor: [
+                "#0B1B3D",
+                "#3A5A9A",
+                "#54A6CC",
+                "#FBC02D",
+                "#DEDEDE",
+                "#3A5A9A",
+                "#808080",
+                "#808080",
+                "#DEDEDE",
+              ],
+              borderRadius: 4,
+            },
+          ],
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: commonTooltipConfig },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 90,
+              grid: { display: false },
+              title: {
+                display: true,
+                text: "Kích thước chuẩn (Pixels)",
+                font: { family: "Inter" },
+              },
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { family: "Montserrat", weight: "bold" } },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
